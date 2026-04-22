@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cardiovascular System Study Guide</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:system-ui,sans-serif;padding:16px;background:#fff;color:#1a1a1a;font-size:14px}
+  .tb{display:flex;gap:5px;margin-bottom:16px;flex-wrap:wrap}
+  .t{padding:6px 12px;border-radius:8px;border:1px solid #ddd;cursor:pointer;font-size:12px;background:#f5f5f5;color:#666;transition:all .15s}
+  .t.a{background:#fff;color:#111;border-color:#888;font-weight:500}
+  .sec{display:none}.sec.a{display:block}
+  .card{background:#fff;border:1px solid #e8e8e8;border-radius:12px;padding:16px 20px;margin-bottom:12px}
+  .lbl{font-size:11px;font-weight:500;letter-spacing:.04em;text-transform:uppercase;color:#888;margin-bottom:8px}
+  h3{font-size:15px;font-weight:500;margin-bottom:8px;color:#111}
+  p{font-size:14px;color:#555;line-height:1.6;margin-bottom:6px}
+  .row{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid #f0f0f0}
+  .row:last-child{border-bottom:none}
+  .rt{font-size:14px;color:#111;line-height:1.5}
+  .rs{font-size:12px;color:#666;margin-top:2px;line-height:1.4}
+  .sn{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:500;flex-shrink:0}
+  .r{background:#FCEBEB;color:#A32D2D}.b{background:#E6F1FB;color:#185FA5}.g{background:#EAF3DE;color:#3B6D11}
+  .am{background:#FAEEDA;color:#854F0B}.tl{background:#E1F5EE;color:#0F6E56}.gr{background:#F1EFE8;color:#5F5E5A}
+  .mn{border-left:3px solid #FAC775;background:#FAEEDA;border-radius:0 8px 8px 0;padding:9px 13px;margin:8px 0}
+  .mn-b{border-left-color:#378ADD;background:#E6F1FB}
+  .mn-g{border-left-color:#639922;background:#EAF3DE}
+  .mn-r{border-left-color:#E24B4A;background:#FCEBEB}
+  .mw{font-size:13px;font-weight:500;color:#111}
+  .ms{font-size:12px;color:#555;margin-top:2px;line-height:1.5}
+  .react{background:#f8f8f8;border-radius:8px;padding:8px 12px;font-family:monospace;font-size:13px;border:1px solid #e8e8e8;margin:8px 0;line-height:1.9;color:#111}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th{text-align:left;font-weight:500;font-size:11px;color:#888;padding:6px 8px;border-bottom:1px solid #ddd;text-transform:uppercase;letter-spacing:.03em}
+  td{padding:8px;border-bottom:1px solid #f0f0f0;color:#111;vertical-align:top}
+  tr:last-child td{border-bottom:none}
+  .tdh{font-weight:500}
+  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+  .mini{background:#f8f8f8;border-radius:8px;padding:10px 12px}
+  .mt{font-size:11px;font-weight:500;color:#888;text-transform:uppercase;letter-spacing:.03em;margin-bottom:5px}
+  .mv{font-size:13px;color:#111;line-height:1.6}
+  .sns-pns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+  .snsc{border-radius:8px;padding:12px;background:#FCEBEB;border:1px solid #F09595}
+  .pnsc{border-radius:8px;padding:12px;background:#E6F1FB;border:1px solid #85B7EB}
+  .chain{display:flex;flex-direction:column}
+  .step{display:flex;align-items:flex-start;gap:12px;padding:11px 0;border-bottom:1px solid #f0f0f0}
+  .step:last-child{border-bottom:none}
+  .left{display:flex;flex-direction:column;align-items:center;gap:4px;flex-shrink:0}
+  .num{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:500;flex-shrink:0}
+  .arr{font-size:13px;color:#bbb;line-height:1}
+  .title{font-size:14px;font-weight:500;margin-bottom:3px;color:#111}
+  .sub{font-size:12px;color:#666;line-height:1.5}
+  .cause{background:#FAEEDA;color:#854F0B}
+  .effect{background:#FCEBEB;color:#A32D2D}
+  .danger{background:#F09595;color:#791F1F}
+  .training{background:#EAF3DE;color:#3B6D11}
+  .kidney{background:#E6F1FB;color:#185FA5}
+  .result{background:#E1F5EE;color:#0F6E56}
+  .legend{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+  .leg{display:flex;align-items:center;gap:5px;font-size:12px;color:#555}
+  .leg-dot{width:10px;height:10px;border-radius:50%}
+  .ld-cause{background:#BA7517}.ld-effect{background:#E24B4A}.ld-danger{background:#A32D2D}
+  .ld-train{background:#639922}.ld-kidney{background:#378ADD}.ld-result{background:#1D9E75}
+  .htn-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+  .qb{padding:8px 14px;border-radius:8px;border:1px solid #ddd;background:#f8f8f8;cursor:pointer;font-size:13px;color:#111;transition:all .15s;margin:4px 0;display:block;width:100%;text-align:left}
+  .qb:hover{background:#fff}
+  .qb.correct{background:#EAF3DE;border-color:#639922;color:#3B6D11}
+  .qb.wrong{background:#FCEBEB;border-color:#A32D2D;color:#A32D2D}
+  .qfb{font-size:13px;margin-top:8px;min-height:18px;color:#555;line-height:1.5}
+  .score-bar{height:6px;background:#e8e8e8;border-radius:3px;margin:8px 0}
+  .score-fill{height:100%;border-radius:3px;background:#639922;transition:width .4s}
+</style>
+</head>
+<body>
+
+<div class="tb">
+  <button class="t a" onclick="sw('key')">1 · Key Concepts</button>
+  <button class="t" onclick="sw('ns')">2 · SNS vs PNS</button>
+  <button class="t" onclick="sw('cool')">3 · Active Cool Down</button>
+  <button class="t" onclick="sw('htn')">4 · Hypertension</button>
+  <button class="t" onclick="sw('resp')">5 · Exercise Responses</button>
+  <button class="t" onclick="sw('adapt')">6 · Central Adaptations</button>
+  <button class="t" onclick="sw('drift')">7 · CV Drift</button>
+  <button class="t" onclick="sw('bv')">8 · Blood Volume</button>
+  <button class="t" onclick="sw('quiz')">Quiz</button>
+</div>
+
+<!-- 1. KEY CONCEPTS -->
+<div id="key" class="sec a">
+  <div class="card">
+    <h3>Heart rate (HR)</h3>
+    <p>Number of times the left ventricle pumps out blood per minute (bpm). Set by the SA node (intrinsic pacemaker), modified by SNS & PNS.</p>
+    <div class="react">HRmax pred = 220 − age
+ACSM formula: 208 − (age × 0.7)</div>
+    <div class="mn"><div class="mw">SNS speeds HR up. PNS slows HR down. SA node = the default drummer.</div></div>
+  </div>
+  <div class="card">
+    <h3>Stroke volume (SV)</h3>
+    <p>Volume of blood ejected from the left ventricle per beat during systole.</p>
+    <div class="react">SV = EDV − ESV
+Example: EDV=120mL, ESV=50mL → SV = 70 mL</div>
+    <div class="row"><div class="sn b">EDV</div><div><div class="rt">End diastolic volume — how much blood filled the ventricle</div><div class="rs">↑ by: more venous return, larger ventricles, vein compression (muscle pump)</div></div></div>
+    <div class="row"><div class="sn r">ESV</div><div><div class="rt">End systolic volume — how much blood is left after ejection</div><div class="rs">↓ by: Frank-Starling (stretch → force), SNS stimulation. ↑ by: aortic stiffness.</div></div></div>
+    <div class="mn"><div class="mw">"Fill more (EDV↑) or empty better (ESV↓) = bigger SV"</div><div class="ms">Frank-Starling: stretch the ventricle more → contracts harder → ejects more blood → lower ESV → higher SV.</div></div>
+  </div>
+  <div class="card">
+    <h3>Cardiac output (Q)</h3>
+    <p>Total volume of blood pumped from the left ventricle per minute.</p>
+    <div class="react">Q = HR × SV
+Fick equation: VO2 = Q × AVO2D = HR × SV × AVO2D
+Rest: ~70 bpm × 70 mL = ~4,900 mL/min (~5 L/min)</div>
+    <div class="mn"><div class="mw">"Q = the fire hose. HR and SV are the handle and nozzle."</div><div class="ms">Need more Q for harder work. Can increase by raising HR, raising SV, or both.</div></div>
+  </div>
+  <div class="card">
+    <h3>Systolic (SBP) & diastolic blood pressure (DBP)</h3>
+    <div class="two-col">
+      <div class="mini"><div class="mt">SBP — systole (ejecting)</div><div class="mv">Pressure on arteries while ventricles CONTRACT. Normal &lt;120 mmHg. Rises with exercise.</div></div>
+      <div class="mini"><div class="mt">DBP — diastole (filling)</div><div class="mv">Pressure on arteries while ventricles RELAX. Normal &lt;80 mmHg. Changes little during exercise.</div></div>
+    </div>
+    <div class="mn" style="margin-top:10px"><div class="mw">"SBP = Squeeze (pumping). DBP = Deflate (resting)."</div><div class="ms">SBP rises with exercise (more Q hitting arterial walls). DBP stays similar because arteries dilate to accommodate increased flow.</div></div>
+  </div>
+</div>
+
+<!-- 2. SNS vs PNS -->
+<div id="ns" class="sec">
+  <div class="card">
+    <h3>SNS vs PNS — effects on HR & blood pressure</h3>
+    <div class="sns-pns">
+      <div class="snsc">
+        <div style="font-size:13px;font-weight:500;color:#A32D2D;margin-bottom:6px">Sympathetic NS (SNS)</div>
+        <div style="font-size:13px;color:#111">"Fight or flight"</div>
+        <div style="font-size:12px;color:#555;margin-bottom:8px">Neurotransmitters: norepinephrine & epinephrine</div>
+        <div style="font-size:13px;color:#111">HR: ↑ (speeds SA node)</div>
+        <div style="font-size:13px;color:#111">SBP: ↑ (↑ force of contraction)</div>
+        <div style="font-size:13px;color:#111">DBP: little/no change</div>
+        <div style="font-size:12px;color:#888;margin-top:4px">Dominant: HR &gt;100 bpm (exercise)</div>
+      </div>
+      <div class="pnsc">
+        <div style="font-size:13px;font-weight:500;color:#185FA5;margin-bottom:6px">Parasympathetic NS (PNS)</div>
+        <div style="font-size:13px;color:#111">"Rest & digest"</div>
+        <div style="font-size:12px;color:#555;margin-bottom:8px">Neurotransmitter: acetylcholine (vagus nerve)</div>
+        <div style="font-size:13px;color:#111">HR: ↓ (slows SA node)</div>
+        <div style="font-size:13px;color:#111">SBP: ↓ (arteries dilate)</div>
+        <div style="font-size:13px;color:#111">DBP: little/no change</div>
+        <div style="font-size:12px;color:#888;margin-top:4px">Dominant: HR &lt;100 bpm (rest)</div>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="row"><div class="sn r">S</div><div><div class="rt">SNS dominates during exercise — same direction as effort</div><div class="rs">↑ HR, ↑ SBP, ↑ cardiac contractility. Neither SNS nor PNS usually affects DBP during exercise.</div></div></div>
+    <div class="row"><div class="sn b">P</div><div><div class="rt">PNS dominates at rest — "Peace and quiet"</div><div class="rs">↓ HR, ↓ SBP, vasodilation. Well-trained athletes have stronger resting PNS tone → lower resting HR.</div></div></div>
+  </div>
+  <div class="mn"><div class="mw">"SNS = Gas pedal. PNS = Brakes."</div><div class="ms">SNS floors it during exercise. PNS taps the brakes at rest. Neither typically changes DBP during exercise.</div></div>
+</div>
+
+<!-- 3. ACTIVE COOL DOWN -->
+<div id="cool" class="sec">
+  <div class="card">
+    <h3>Why is an active cool down physiologically important?</h3>
+    <p>During exercise, blood flow to working muscles increases ~20× resting levels. Vessels are dilated. If you stop abruptly:</p>
+  </div>
+  <div class="card">
+    <div class="lbl">Without active cool down — passive stop</div>
+    <div class="chain">
+      <div class="step"><div class="left"><div class="num r">1</div></div><div><div class="title">Vessels still dilated, gravity pulls blood to the legs</div><div class="sub">Hydrostatic pressure pools blood in lower extremities</div></div></div>
+      <div class="step"><div class="left"><div class="num r">2</div><div class="arr">↓</div></div><div><div class="title">Plasma seeps out of venous system → pools in legs</div></div></div>
+      <div class="step"><div class="left"><div class="num r">3</div><div class="arr">↓</div></div><div><div class="title">↓ Venous return to heart</div></div></div>
+      <div class="step"><div class="left"><div class="num r">4</div><div class="arr">↓</div></div><div><div class="title">↓ Oxygenated blood to brain and organs</div></div></div>
+      <div class="step"><div class="left"><div class="num r">5</div></div><div><div class="title">Lightheaded, nauseous, can pass out</div></div></div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="lbl">With active cool down — muscle pump</div>
+    <div class="row"><div class="sn g">1</div><div><div class="rt">Low-intensity muscle contractions compress veins</div><div class="rs">Milks blood upward against gravity through one-way venous valves</div></div></div>
+    <div class="row"><div class="sn g">2</div><div><div class="rt">Blood vessels gradually constrict back toward resting diameter</div><div class="rs">Prevents pooling. Maintains venous return to heart.</div></div></div>
+    <div class="row"><div class="sn g">3</div><div><div class="rt">More blood returned to heart → maintained cardiac output</div><div class="rs">Brain and organs continue to receive adequate oxygenated blood</div></div></div>
+    <div class="row"><div class="sn g">4</div><div><div class="rt">HR, BP, and temperature gradually normalize</div></div></div>
+  </div>
+  <div class="mn"><div class="mw">"Walk it off" = muscle pump = blood back to heart</div><div class="ms">Rhythmic low-intensity contractions squeeze veins and push blood back up against gravity. Skip it → blood pools → brain loses O₂ → you faint.</div></div>
+  <div class="mn mn-b"><div class="mw">Acronym: "VCBO" — Veins compress → Blood returns → Cardiac output maintained → O₂ to brain</div></div>
+</div>
+
+<!-- 4. HYPERTENSION -->
+<div id="htn" class="sec">
+  <div class="card">
+    <h3>Blood pressure categories (AHA)</h3>
+    <table>
+      <tr><th>Category</th><th>SBP (mmHg)</th><th></th><th>DBP (mmHg)</th></tr>
+      <tr><td class="tdh">Normal</td><td>&lt;120</td><td>and</td><td>&lt;80</td></tr>
+      <tr><td class="tdh">Elevated</td><td>120–129</td><td>and</td><td>≤80</td></tr>
+      <tr><td class="tdh">Hypertension Stage 1</td><td>130–139</td><td>or</td><td>80–89</td></tr>
+      <tr><td class="tdh">Hypertension Stage 2</td><td>≥140</td><td>or</td><td>≥90</td></tr>
+      <tr><td class="tdh" style="color:#A32D2D">Hypertensive Crisis</td><td>≥180</td><td>and/or</td><td>≥120</td></tr>
+    </table>
+    <p style="font-size:12px;margin-top:8px;color:#888">90% of hypertension is essential HTN — unknown cause.</p>
+  </div>
+  <div class="card">
+    <div class="htn-grid">
+      <div class="mini">
+        <div class="mt" style="color:#A32D2D">Unmodifiable risk factors</div>
+        <div class="mv">Family history / genetics<br>Age (↑ risk with age)<br>Sex (females at greater risk)<br>Type I diabetes</div>
+      </div>
+      <div class="mini">
+        <div class="mt" style="color:#185FA5">Modifiable risk factors</div>
+        <div class="mv">Sedentary lifestyle<br>Obesity<br>Unhealthy diet<br>High sodium intake<br>Type II diabetes<br>Tobacco use<br>Excess alcohol<br>Chronic stress<br>Birth control / pregnancy</div>
+      </div>
+    </div>
+  </div>
+  <div class="mn"><div class="mw">Modifiable HTN risk factors: "SOUTH DAB"</div><div class="ms"><strong>S</strong>edentary · <strong>O</strong>besity · <strong>U</strong>nhealthy diet · <strong>T</strong>obacco · <strong>H</strong>igh sodium · <strong>D</strong>iabetes (T2) · <strong>A</strong>lcohol · <strong>B</strong>irth control/pregnancy/stress</div></div>
+</div>
+
+<!-- 5. EXERCISE RESPONSES -->
+<div id="resp" class="sec">
+  <div class="card">
+    <h3>(a) Graded exercise test (GXT)</h3>
+    <p>Workrate increases incrementally from low to max. All variables increase linearly — they all peak at the same time as maximal WR and VO2 peak.</p>
+    <table>
+      <tr><th>Variable</th><th>GXT Response</th><th>Notes</th></tr>
+      <tr><td class="tdh">Heart rate</td><td>↑ linearly to HRmax</td><td>Peaks at maximal WR</td></tr>
+      <tr><td class="tdh">Stroke volume</td><td>↑ until ~50% VO2 peak, then plateaus (untrained) or continues ↑ at lower slope (trained)</td><td>SV hits ceiling earlier than HR</td></tr>
+      <tr><td class="tdh">Cardiac output</td><td>↑ linearly to max</td><td>Q = HR × SV, both driving it</td></tr>
+      <tr><td class="tdh">VO2</td><td>↑ linearly to VO2 peak</td><td>Plateaus at VO2 peak</td></tr>
+      <tr><td class="tdh">SBP</td><td>↑ linearly with WR</td><td>↑ Q pushing against arterial resistance</td></tr>
+      <tr><td class="tdh">DBP</td><td>Little to no change</td><td>Vasodilation offsets increased flow</td></tr>
+    </table>
+  </div>
+  <div class="card">
+    <h3>(b) Constant load work (CLW)</h3>
+    <p>Fixed workrate for prolonged period. Variables ramp up from rest then plateau at <strong>steady-state condition</strong>.</p>
+    <table>
+      <tr><th>Variable</th><th>CLW Response</th><th>Notes</th></tr>
+      <tr><td class="tdh">Heart rate</td><td>↑ then plateaus at steady state</td><td>Levels off once O₂ demand = supply</td></tr>
+      <tr><td class="tdh">Stroke volume</td><td>↑ then plateaus</td><td>Frank-Starling + SNS drive</td></tr>
+      <tr><td class="tdh">Cardiac output</td><td>↑ then plateaus</td><td>Constant Q for that WR</td></tr>
+      <tr><td class="tdh">VO2</td><td>↑ then plateaus (steady state)</td><td>ATP demand = ATP supply aerobically</td></tr>
+      <tr><td class="tdh">SBP</td><td>↑ then plateaus at steady state</td><td>Due to ↑ Q against arterial resistance</td></tr>
+      <tr><td class="tdh">DBP</td><td>Little to no change</td><td>Vasodilation maintains DBP</td></tr>
+    </table>
+  </div>
+  <div class="mn"><div class="mw">GXT: everything rises linearly to max. CLW: everything rises then plateaus at steady state.</div><div class="ms">Key exception in both: DBP barely changes — vasodilation accommodates increased flow without raising diastolic pressure.</div></div>
+  <div class="mn mn-b" style="margin-top:6px"><div class="mw">SV plateau: untrained SV maxes at ~50% VO2 peak. After that, HR alone carries Q higher.</div></div>
+</div>
+
+<!-- 6. CENTRAL ADAPTATIONS -->
+<div id="adapt" class="sec">
+  <div class="card">
+    <h3>Central adaptations to chronic aerobic training</h3>
+    <p>Heart and blood vessel adaptations. "Central" = the pump and plumbing, not the muscles.</p>
+  </div>
+  <div class="card">
+    <div class="chain">
+      <div class="step"><div class="left"><div class="num result">1</div></div><div><div class="title">↑ Blood volume (chronic dehydration → kidneys retain Na⁺ → retain H₂O → ↑ plasma volume)</div><div class="sub">Takes weeks to months of chronic training to develop</div></div></div>
+      <div class="step"><div class="left"><div class="num result">2</div><div class="arr">↓</div></div><div><div class="title">↑ Venous return to heart</div><div class="sub">More blood volume → more blood flowing back to heart each beat</div></div></div>
+      <div class="step"><div class="left"><div class="num result">3</div><div class="arr">↓</div></div><div><div class="title">↑ Left ventricular volume (cardiac hypertrophy)</div><div class="sub">Heart adapts structurally to handle larger volumes — bigger chamber</div></div></div>
+      <div class="step"><div class="left"><div class="num result">4</div><div class="arr">↓</div></div><div><div class="title">↑ Stroke volume at rest AND during exercise at any given WR</div><div class="sub">More blood in ventricle → Frank-Starling → more ejected per beat</div></div></div>
+      <div class="step"><div class="left"><div class="num result">5</div><div class="arr">↓</div></div><div><div class="title">Same Q now achieved with LOWER HR</div><div class="sub">Q = SV × HR. Bigger SV means fewer, more powerful beats needed.</div></div></div>
+      <div class="step"><div class="left"><div class="num result">6</div><div class="arr">↓</div></div><div><div class="title">↓ Resting HR and HR at any given submaximal WR</div><div class="sub">↑ PNS tone, ↓ SNS tone at rest. Trained athletes commonly have resting HR of 40–60 bpm.</div></div></div>
+      <div class="step"><div class="left"><div class="num tl">+</div></div><div><div class="title">Bonus: ↑ blood volume improves heat dissipation</div><div class="sub">More blood flow to skin → better heat transfer muscle → skin → atmosphere</div></div></div>
+    </div>
+  </div>
+  <div class="mn"><div class="mw">Chain: Blood volume↑ → Venous return↑ → LV volume↑ → SV↑ → HR↓</div><div class="ms">The trained heart learns to do more with fewer beats. Each beat is bigger and more powerful.</div></div>
+  <div class="mn mn-g" style="margin-top:6px"><div class="mw">Acronym: "BVLSH" — Blood Vol · Venous return · LV volume · SV↑ · HR↓</div></div>
+</div>
+
+<!-- 7. CV DRIFT -->
+<div id="drift" class="sec">
+  <div class="card">
+    <h3>Cardiovascular drift — sequence of events</h3>
+    <p>Prolonged exercise in a hot/humid environment triggers a cascade. Each event causes the next.</p>
+  </div>
+  <div class="card">
+    <div class="legend">
+      <div class="leg"><div class="leg-dot ld-cause"></div>Trigger/cause</div>
+      <div class="leg"><div class="leg-dot ld-effect"></div>Cardiovascular effect</div>
+      <div class="leg"><div class="leg-dot ld-danger"></div>Dangerous outcome</div>
+    </div>
+    <div class="chain">
+      <div class="step"><div class="left"><div class="num cause">1</div></div><div><div class="title">Core temperature rises during prolonged exercise in heat</div><div class="sub">Body's thermoregulatory system responds by triggering sweat glands</div></div></div>
+      <div class="step"><div class="left"><div class="num cause">2</div><div class="arr">↓</div></div><div><div class="title">↑ Sweat rate → ↓ total body water</div><div class="sub">Fluid lost through sweat faster than it can be replaced — dehydration begins</div></div></div>
+      <div class="step"><div class="left"><div class="num effect">3</div><div class="arr">↓</div></div><div><div class="title">↓ Blood volume — especially the plasma (watery) portion</div><div class="sub">Plasma seeps out of vessels. Less total blood circulating.</div></div></div>
+      <div class="step"><div class="left"><div class="num effect">4</div><div class="arr">↓</div></div><div><div class="title">↓ Venous return to heart</div><div class="sub">Less blood volume = less blood flowing back to fill the heart</div></div></div>
+      <div class="step"><div class="left"><div class="num effect">5</div><div class="arr">↓</div></div><div><div class="title">↓ End diastolic volume (EDV) → ↓ stroke volume</div><div class="sub">Less blood fills ventricle → less stretch → Frank-Starling in reverse → less ejected per beat</div></div></div>
+      <div class="step"><div class="left"><div class="num effect">6</div><div class="arr">↓</div></div><div><div class="title">HR drifts upward to maintain cardiac output</div><div class="sub">Q = SV × HR. SV dropped, so HR compensates. This is the "drift" — HR creeps higher at the same workrate.</div></div></div>
+      <div class="step"><div class="left"><div class="num effect">7</div><div class="arr">↓</div></div><div><div class="title">↓ Blood flow to skin (cutaneous circulation)</div><div class="sub">Body redirects blood to protect vital organs — less blood reaches skin to transfer heat</div></div></div>
+      <div class="step"><div class="left"><div class="num effect">8</div><div class="arr">↓</div></div><div><div class="title">↓ Ability to dissipate heat → core temperature continues to rise</div><div class="sub">Positive feedback loop: can't cool → more sweating → more dehydration → SV drops further → HR drifts higher → VO2 & RPE drift up → performance drops</div></div></div>
+      <div class="step"><div class="left"><div class="num danger">9</div></div><div><div class="title">Late stage: shock-like conditions</div><div class="sub">Low blood pressure · cool, clammy skin · disorientation · dangerous if untreated</div></div></div>
+    </div>
+  </div>
+  <div class="mn"><div class="mw">One-line summary: Heat → Sweat → ↓ Blood volume → ↓ SV → HR drifts up → can't cool → spiral</div></div>
+  <div class="mn mn-r" style="margin-top:6px"><div class="mw">Acronym: "SHED-DR" — Sweat → Heat builds → EDV drops → Dehydration → Drift (HR↑) → Risk of shock</div></div>
+</div>
+
+<!-- 8. BLOOD VOLUME INCREASE -->
+<div id="bv" class="sec">
+  <div class="card">
+    <h3>Blood volume increase with chronic aerobic training — sequence of events</h3>
+    <p>Repeated aerobic exercise bouts trigger a kidney-driven adaptation that permanently expands blood volume over weeks to months.</p>
+  </div>
+  <div class="card">
+    <div class="legend">
+      <div class="leg"><div class="leg-dot ld-train"></div>Training stimulus</div>
+      <div class="leg"><div class="leg-dot ld-kidney"></div>Kidney response</div>
+      <div class="leg"><div class="leg-dot ld-result"></div>Chronic adaptation</div>
+    </div>
+    <div class="chain">
+      <div class="step"><div class="left"><div class="num training">1</div></div><div><div class="title">Each acute aerobic exercise bout causes sweating + heavy exhalation</div><div class="sub">Both pathways lose water → mild dehydration after every session</div></div></div>
+      <div class="step"><div class="left"><div class="num training">2</div><div class="arr">↓</div></div><div><div class="title">Acute dehydration → ↓ total body water & ↓ blood volume after each bout</div><div class="sub">The body detects this drop as a signal to respond</div></div></div>
+      <div class="step"><div class="left"><div class="num kidney">3</div><div class="arr">↓</div></div><div><div class="title">Kidneys respond: ↑ sodium (Na⁺) retention</div><div class="sub">Kidneys hold onto sodium rather than excreting it — direct response to fall in blood volume and pressure</div></div></div>
+      <div class="step"><div class="left"><div class="num kidney">4</div><div class="arr">↓</div></div><div><div class="title">↑ Na⁺ retention → ↑ water retention</div><div class="sub">Sodium attracts water osmotically — where Na⁺ goes, H₂O follows</div></div></div>
+      <div class="step"><div class="left"><div class="num kidney">5</div><div class="arr">↓</div></div><div><div class="title">Chronic training = chronic mild dehydration = chronic Na⁺ + H₂O retention</div><div class="sub">Each session reinforces the signal. Over weeks to months the body chronically expands fluid retention.</div></div></div>
+      <div class="step"><div class="left"><div class="num result">6</div><div class="arr">↓</div></div><div><div class="title">Chronic ↑ total body water → ↑ blood volume (especially plasma volume)</div><div class="sub">Plasma permanently expands at rest and during exercise</div></div></div>
+      <div class="step"><div class="left"><div class="num result">7</div><div class="arr">↓</div></div><div><div class="title">↑ Venous return to heart</div><div class="sub">More blood circulating = more blood flowing back to fill the ventricle each beat</div></div></div>
+      <div class="step"><div class="left"><div class="num result">8</div><div class="arr">↓</div></div><div><div class="title">↑ End diastolic volume → left ventricle remodels and grows larger</div><div class="sub">Larger volume repeatedly stretches the ventricle → cardiac hypertrophy over time</div></div></div>
+      <div class="step"><div class="left"><div class="num result">9</div><div class="arr">↓</div></div><div><div class="title">↑ Stroke volume at rest and at any given workrate</div><div class="sub">More filling → Frank-Starling → more force → more blood ejected per beat</div></div></div>
+      <div class="step"><div class="left"><div class="num result">10</div></div><div><div class="title">Same Q achieved with lower HR → ↓ resting and submaximal HR</div><div class="sub">Q = SV × HR. SV is bigger, so fewer beats needed. Trained athlete hallmark: resting HR 40–60 bpm.</div></div></div>
+    </div>
+  </div>
+  <div class="mn mn-g"><div class="mw">One-line summary: Sweat repeatedly → kidneys retain Na⁺ + H₂O → blood volume expands → SV↑ → HR↓</div><div class="ms">Same dehydration that causes CV drift short-term is the long-term signal that drives blood volume expansion.</div></div>
+  <div class="mn" style="margin-top:6px"><div class="mw">Acronym: "SNWVSH" — Sweat → Na⁺ retained → Water retained → Volume↑ → SV↑ → HR↓</div></div>
+</div>
+
+<!-- QUIZ -->
+<div id="quiz" class="sec">
+  <div id="qc"></div>
+</div>
+
+<script>
+function sw(id){
+  document.querySelectorAll('.sec').forEach(s=>s.classList.remove('a'));
+  document.querySelectorAll('.t').forEach(t=>t.classList.remove('a'));
+  document.getElementById(id).classList.add('a');
+  event.target.classList.add('a');
+}
+
+const qs=[
+  {q:"Stroke volume is calculated as:", opts:["HR × SV","EDV − ESV","Q ÷ HR","SBP − DBP"], c:1, fb:"✓ SV = EDV − ESV. End Diastolic Volume (filled in) minus End Systolic Volume (left after ejection)."},
+  {q:"What does the Frank-Starling law state?", opts:["More oxygen = more ATP = more force","Greater stretch of the ventricle = greater force of contraction = more blood ejected","Higher HR always means higher SV","SNS stimulation directly increases EDV"], c:1, fb:"✓ Frank-Starling: the more the ventricle stretches (fills), the harder it contracts and the more blood it ejects per beat."},
+  {q:"Which neurotransmitter does the PNS release to slow heart rate?", opts:["Epinephrine","Norepinephrine","Acetylcholine","Dopamine"], c:2, fb:"✓ Acetylcholine via the vagus nerve slows SA node firing → ↓ HR. SNS uses norepinephrine/epinephrine → ↑ HR."},
+  {q:"What is the Fick equation?", opts:["Q = HR × SV","VO2 = Q × AVO2D","SV = EDV − ESV","RER = VCO2 / VO2"], c:1, fb:"✓ VO2 = Q × AVO2D = HR × SV × AVO2D. Blood pumped per minute × O₂ extracted per liter of blood."},
+  {q:"Why does an active cool down prevent fainting?", opts:["It speeds up HR to maintain blood pressure","Muscle contractions compress veins → milk blood back to heart against gravity via one-way valves","It dilates arteries to lower blood pressure quickly","It increases respiratory rate to exhale CO₂"], c:1, fb:"✓ The muscle pump! Contracting muscles squeeze veins, pushing blood upward through one-way venous valves. Prevents blood pooling in legs."},
+  {q:"During exercise, diastolic blood pressure:", opts:["Increases linearly with workrate","Decreases significantly","Shows little to no change","Doubles at maximal effort"], c:2, fb:"✓ DBP changes little during both GXT and CLW. Vasodilation of working muscles accommodates increased blood flow without raising diastolic pressure."},
+  {q:"In a GXT, at approximately what intensity does stroke volume plateau in untrained individuals?", opts:["At the very start of exercise","At ~25% VO2 peak","At ~50% VO2 peak","At VO2 peak"], c:2, fb:"✓ In untrained individuals, SV plateaus at ~50% VO2 peak. After that point, HR increases are responsible for further increases in Q."},
+  {q:"Normal blood pressure is defined by the AHA as:", opts:["SBP <130 and DBP <85","SBP <120 and DBP <80","SBP <140 and DBP <90","SBP <125 and DBP <75"], c:1, fb:"✓ Normal = SBP <120 AND DBP <80. Elevated = 120–129 SBP. Stage 1 HTN = 130–139 or 80–89."},
+  {q:"Which is a MODIFIABLE risk factor for hypertension?", opts:["Family history","Age over 45","Sedentary lifestyle","Type I diabetes"], c:2, fb:"✓ Sedentary lifestyle is modifiable. Age, family history, and Type I diabetes are unmodifiable. Other modifiable: obesity, high sodium, tobacco, alcohol, stress."},
+  {q:"What is the correct central adaptation chain to chronic aerobic training?", opts:["↓ Blood volume → ↓ SV → ↑ HR to compensate","↑ Blood volume → ↑ venous return → ↑ LV volume → ↑ SV → ↓ HR","↑ HR → ↑ SV → ↑ blood volume","↑ Blood pressure → ↑ Q → ↑ VO2 peak"], c:1, fb:"✓ The chain: ↑ Blood volume → ↑ venous return → ↑ LV volume → ↑ SV → same Q with fewer beats → ↓ HR."},
+  {q:"In cardiovascular drift, why does HR drift upward?", opts:["The SNS stops working","Blood volume drops → SV falls → HR must compensate to maintain Q","The heart muscle fatigues","Lactic acid stimulates the SA node"], c:1, fb:"✓ Dehydration → ↓ blood volume → ↓ venous return → ↓ EDV → ↓ SV → HR must ↑ to maintain Q (SV × HR = Q). This is the 'drift'."},
+  {q:"What is the late-stage danger of untreated cardiovascular drift?", opts:["VO2 peak is reached prematurely","Shock-like conditions: low BP, cool clammy skin, disorientation","Cardiac hypertrophy","Lactate threshold drops"], c:1, fb:"✓ Late-stage CV drift resembles shock: ↓ BP, cool clammy skin, disorientation. Core temp spirals as cooling ability fails."},
+  {q:"How does chronic aerobic training increase blood volume?", opts:["The heart pumps harder and stretches blood vessels permanently","Sweating → kidneys retain Na⁺ → water follows osmotically → chronic ↑ in plasma volume","Aerobic training directly increases RBC production","Protein synthesis increases plasma protein concentration"], c:1, fb:"✓ Chronic sweat-induced dehydration → kidneys chronically retain Na⁺ → water follows → plasma volume expands over weeks to months."},
+  {q:"What drives venous blood return to the heart during an active cool down?", opts:["Arterial blood pressure pushing from behind","The heart's suction creating negative pressure","Rhythmic muscle contractions compressing veins + one-way venous valves","Gravity alone"], c:2, fb:"✓ The skeletal muscle pump: rhythmic contractions squeeze veins, and one-way valves prevent backflow, propelling blood toward the heart against gravity."},
+  {q:"Which statement about SNS and DBP during exercise is correct?", opts:["SNS significantly increases DBP during exercise","SNS has little to no effect on DBP during exercise","SNS decreases DBP by dilating arteries","SNS only affects DBP at rest"], c:1, fb:"✓ Neither SNS nor PNS usually affects diastolic blood pressure during exercise. SBP rises (↑ Q), but DBP stays relatively stable due to vasodilation."},
+];
+
+let cur=0, sc=0, ans=false;
+
+function rq(){
+  const q=qs[cur];
+  const pct=Math.round((sc/qs.length)*100);
+  document.getElementById('qc').innerHTML=`
+    <div class="card">
+      <div class="lbl" style="display:flex;justify-content:space-between;align-items:center">
+        <span>Question ${cur+1} of ${qs.length}</span>
+        <span>Score: ${sc}/${qs.length}</span>
+      </div>
+      <div class="score-bar"><div class="score-fill" style="width:${pct}%"></div></div>
+      <h3 style="margin-top:10px;margin-bottom:14px">${q.q}</h3>
+      <div id="opts">${q.opts.map((o,i)=>`<button class="qb" onclick="ans_q(${i})">${o}</button>`).join('')}</div>
+      <div class="qfb" id="fb"></div>
+    </div>
+    <div style="display:flex;justify-content:flex-end;margin-top:6px">
+      <button class="qb" id="nb" style="display:none;width:auto" onclick="nq()">Next →</button>
+    </div>`;
+}
+
+function ans_q(i){
+  if(ans)return; ans=true;
+  const q=qs[cur];
+  const btns=document.querySelectorAll('.qb');
+  btns[i].classList.add(i===q.c?'correct':'wrong');
+  if(i!==q.c) btns[q.c].classList.add('correct');
+  document.getElementById('fb').textContent=i===q.c?q.fb:'✗ Not quite. '+q.fb;
+  if(i===q.c) sc++;
+  const nb=document.getElementById('nb'); if(nb) nb.style.display='inline-block';
+}
+
+function nq(){
+  cur++; ans=false;
+  if(cur<qs.length){ rq(); }
+  else{
+    const pct=Math.round((sc/qs.length)*100);
+    let msg=sc===qs.length?"Perfect score — you've mastered the cardiovascular system!":sc>=12?"Excellent — just a couple to review.":sc>=9?"Solid work! Go back over the tabs you missed.":"Keep at it — revisit the tabs and try again.";
+    document.getElementById('qc').innerHTML=`
+      <div class="card" style="text-align:center;padding:2rem">
+        <h3 style="margin-bottom:8px">Done!</h3>
+        <p style="font-size:22px;font-weight:500;color:#111;margin-bottom:6px">${sc} / ${qs.length}</p>
+        <p style="font-size:14px;color:#888;margin-bottom:16px">${pct}% · ${msg}</p>
+        <div class="score-bar" style="max-width:200px;margin:0 auto 16px"><div class="score-fill" style="width:${pct}%"></div></div>
+        <button class="qb" style="width:auto;display:inline-block" onclick="restart()">Restart quiz</button>
+      </div>`;
+  }
+}
+
+function restart(){ cur=0; sc=0; ans=false; rq(); }
+rq();
+</script>
+</body>
+</html>
